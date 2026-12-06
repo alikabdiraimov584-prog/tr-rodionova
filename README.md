@@ -5,7 +5,6 @@
 Документы проекта:
 
 - [Передача проекта новому владельцу](docs/HANDOVER.md)
-- `docs/01-market-research.md` — исследование рынка и конкурентов, обоснование решений
 - `docs/BACKLOG.md` — доска задач в формате Jira
 - `docs/legal/` — публичная оферта и политика ПДн (Markdown, копии DOCX и PDF собираются через scripts/build-legal.py)
 
