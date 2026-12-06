@@ -71,11 +71,6 @@ export function matchTotp(secret: string, input: string, time = Date.now()): num
   return null;
 }
 
-/** Только проверка кода. Для входа и смены настроек — acceptTotp из @/lib/two-factor (с защитой от повтора). */
-export function verifyTotp(secret: string, input: string, time = Date.now()) {
-  return matchTotp(secret, input, time) !== null;
-}
-
 export function otpauthUrl(secret: string, account: string, issuer = "T.Rodionova CRM") {
   return `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 }

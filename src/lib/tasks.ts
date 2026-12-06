@@ -175,8 +175,6 @@ export function staffName(u: { firstName: string; lastName?: string | null } | n
   return u ? `${u.firstName} ${u.lastName ?? ""}`.trim() : "не назначена";
 }
 
-export type TaskSummary = Awaited<ReturnType<typeof taskSummary>>;
-
 /** Сводка для ежедневного обзора: что просрочено, что на сегодня и неделю, нагрузка по сотрудникам и типам. */
 export async function taskSummary(now = new Date()) {
   const { start, end } = moscowClock(now);
@@ -325,11 +323,6 @@ export async function moveTask(id: string, status: TaskStatus, position: number,
     }
     return task;
   });
-}
-
-/** «Готово» одной кнопкой: этап DONE и время завершения. */
-export async function completeTask(id: string, actorId: string | null) {
-  return updateTask(id, { status: "DONE" }, actorId);
 }
 
 async function saveChecklist(id: string, mutate: (list: ChecklistItem[]) => ChecklistItem[]) {

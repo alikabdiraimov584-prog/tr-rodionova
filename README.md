@@ -13,7 +13,7 @@
 Требуется Node.js 22 и PostgreSQL 16.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env            # заполните DATABASE_URL и AUTH_SECRET
 npx prisma migrate deploy       # схема базы
 npx prisma db seed              # каталог и базовые настройки; демо-данные не включены по умолчанию
@@ -61,7 +61,7 @@ src/
   app/(auth)/        вход и регистрация
   app/account/       личный кабинет: обзор, заказы, избранное, лист ожидания, профиль, служба заботы
   app/crm/           CRM: дашборд, аналитика, поддержка, заказы, клиенты, задачи, товары, склад,
-                     промокоды, отзывы, финансы, сотрудники, настройки, журнал
+                     промокоды, отзывы, финансы, сотрудники, настройки
   app/api/           cron, вебхуки каналов, счётчик аналитики
   app/go/[slug]      трекинговые ссылки
   app/actions/       server actions (все проверяют права)
@@ -85,11 +85,11 @@ prisma/              схема, миграции, сид
 
 ### Роли
 
-`CUSTOMER` — сайт и кабинет. `SUPPORT` — поддержка, задачи, просмотр заказов и клиентов, отзывы. `MANAGER` — плюс заказы, склад, товары, промокоды, аналитика. `ADMIN` — плюс финансы, сотрудники, настройки, каналы, журнал. Матрица — в `src/lib/permissions.ts` и на странице CRM → Сотрудники.
+`CUSTOMER` — сайт и кабинет. `SUPPORT` — поддержка, задачи, просмотр заказов и клиентов, отзывы. `MANAGER` — плюс заказы, склад, товары, промокоды, аналитика. `ADMIN` — плюс финансы, сотрудники, настройки, каналы. Матрица — в `src/lib/permissions.ts` и на странице CRM → Сотрудники.
 
 ## SEO
 
-`/sitemap.xml`, `/robots.txt`, RSS журнала `/journal/feed.xml`, Open Graph и JSON-LD (Organization, Product, Article). У статей в CRM есть поля title/description/ключевые слова.
+`/sitemap.xml`, `/robots.txt`, товарный фид `/yml.xml`, Open Graph и JSON-LD (в том числе Organization, Product и ProductGroup).
 
 ## Проверка
 

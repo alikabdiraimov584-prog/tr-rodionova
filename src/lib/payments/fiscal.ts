@@ -67,10 +67,6 @@ async function kassir() {
   return { publicId: i.config.publicId, apiSecret: i.config.apiSecret, taxationSystem: i.config.taxationSystem || "", inn };
 }
 
-export async function kassirAvailable() {
-  return !!(await kassir());
-}
-
 type KktResponse = { Success: boolean; Message?: string | null; Model?: { Id?: string; ErrorCode?: number; Error?: string } };
 
 export type ReceiptKind = "prepayment" | "settlement";

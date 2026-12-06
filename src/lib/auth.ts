@@ -98,11 +98,6 @@ export async function loginAs(userId: string, role: Role, sessionVersion: number
   }
 }
 
-/** Завершить все сессии пользователя (смена пароля, блокировка, сброс пароля). */
-export async function revokeSessions(userId: string) {
-  await db.user.update({ where: { id: userId }, data: { sessionVersion: { increment: 1 } } });
-}
-
 export async function logout() {
   await deleteSession();
 }

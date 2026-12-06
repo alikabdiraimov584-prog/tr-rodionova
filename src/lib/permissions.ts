@@ -33,8 +33,6 @@ export function can(role: Role | null | undefined, section: Section): boolean {
   return !!role && (SECTIONS[section] as readonly Role[]).includes(role);
 }
 
-export const STAFF_ROLES: Role[] = ["SUPPORT", "MANAGER", "ADMIN"];
-
 export function homeFor(role: Role): string {
   if (role === "CUSTOMER") return "/account";
   if (role === "SUPPORT") return "/crm/support";

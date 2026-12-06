@@ -189,10 +189,6 @@ async function crawl(role, viewport, startPaths, login) {
           for (const v of vs) if (!offerOk(v.offers)) note("jsonld", `${role} ${path}`, `вариант ${v.sku || "?"} без цены, валюты или наличия`);
           if (!has(n.name)) note("jsonld", `${role} ${path}`, "название товара из разметки не найдено в тексте");
         } else if (n["@type"] === "Product" && !offerOk(n.offers)) note("jsonld", `${role} ${path}`, "Product без цены, валюты или наличия");
-        if (n["@type"] === "Article") {
-          if (!n.datePublished || !n.author) note("jsonld", `${role} ${path}`, "Article без datePublished или author");
-          if (!has(n.headline)) note("jsonld", `${role} ${path}`, "заголовок статьи из разметки не найден в тексте");
-        }
         if (n["@type"] === "FAQPage") for (const q of n.mainEntity ?? []) { if (!has(q.name)) note("jsonld", `${role} ${path}`, `вопрос FAQ не найден в тексте: ${String(q.name).slice(0, 50)}`); if (!has(q.acceptedAnswer?.text)) note("jsonld", `${role} ${path}`, `ответ FAQ не найден в тексте: ${String(q.name).slice(0, 50)}`); }
         if (n["@type"] === "Organization") {
           const logo = typeof n.logo === "object" ? n.logo?.url : n.logo;

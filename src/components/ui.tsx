@@ -21,11 +21,6 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
   return <div className={`eyebrow ${className}`}>{children}</div>;
 }
 
-/** Маркер пункта списка: короткая бронзовая черта вместо декоративных звёздочек. */
-export function Star({ className = "" }: { className?: string }) {
-  return <span className={`mt-[0.7em] inline-block h-px w-3 shrink-0 bg-bronze ${className}`} aria-hidden />;
-}
-
 const toneClass: Record<Tone, string> = {
   neutral: "border-line bg-sand text-muted-dark",
   info: "border-info/20 bg-info/10 text-info",

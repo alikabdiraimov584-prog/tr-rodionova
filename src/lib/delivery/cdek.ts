@@ -76,27 +76,6 @@ function firstError(r: CdekEntityResponse | { errors?: CdekError[] }, status: nu
   return errs[0]?.message ?? `СДЭК ответил HTTP ${status}`;
 }
 
-/** Расчёт стоимости и сроков по тарифу до города (код СДЭК или название с почтовым индексом). Сумма в копейках. */
-export async function cdekTariff(
-  cfg: CdekConfig,
-  to: { code?: number; city?: string; postalCode?: string; address?: string },
-  packages: { weight: number }[],
-  tariffCode = cfg.tariffCode,
-) {
-  const r = await api<{ delivery_sum?: number; period_min?: number; period_max?: number; errors?: CdekError[] }>(cfg, "/calculator/tariff", {
-    method: "POST",
-    body: JSON.stringify({
-      type: 1,
-      tariff_code: tariffCode,
-      from_location: { code: Number(cfg.senderCity) },
-      to_location: { ...(to.code ? { code: to.code } : {}), ...(to.city ? { city: to.city } : {}), ...(to.postalCode ? { postal_code: to.postalCode } : {}), ...(to.address ? { address: to.address } : {}) },
-      packages: packages.map((p) => ({ weight: p.weight })),
-    }),
-  });
-  if (r.status !== 200 || typeof r.body.delivery_sum !== "number") throw new Error(firstError(r.body, r.status));
-  return { sum: Math.round(r.body.delivery_sum * 100), periodMin: r.body.period_min ?? null, periodMax: r.body.period_max ?? null };
-}
-
 /** Создать отправление в СДЭК по оплаченному заказу. Возвращает uuid отправления. */
 export async function createCdekShipment(orderId: string, actorId: string | null) {
   const cfg = await cdekConfig();

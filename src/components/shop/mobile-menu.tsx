@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui";
 import { IconClose, IconMenu } from "@/components/shop/icons";
 
-
 /** Меню витрины для всех экранов: кнопка «Меню» в шапке и выезжающая слева панель с разделами (как у ACTE). */
 type MenuProps = { categories: { slug: string; name: string }[]; account: readonly [string, string]; cartCount: number };
 
@@ -98,6 +97,3 @@ function MenuDrawer({ categories, account, cartCount }: MenuProps) {
     </>
   );
 }
-
-/** Старое имя компонента: оставлено, чтобы не ломать импорты. */
-export const MobileMenu = SiteMenu;

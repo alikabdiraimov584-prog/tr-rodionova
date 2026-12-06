@@ -174,13 +174,6 @@ export const SELECTION_STATUS: Record<SelectionStatus, { label: string; tone: To
   ARCHIVED: { label: "В архиве", tone: "neutral" },
 };
 
-export const TIER_TONE: Record<string, Tone> = {
-  BASE: "neutral",
-  SILVER: "info",
-  GOLD: "gold",
-  BLACK: "danger",
-};
-
 import type { Channel, ConversationStatus } from "@/generated/prisma/enums";
 
 // цвета каналов затемнены до контраста 4.5:1 с белыми буквами значка (WCAG AA)

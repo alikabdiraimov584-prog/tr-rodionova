@@ -39,7 +39,7 @@ Caddy получит TLS-сертификат сам, как только A-за
 
 `ENCRYPTION_KEY` нельзя менять и терять: без него не расшифровать ключи интеграций и 2FA. Храните копию `.env` в надёжном месте вне сервера.
 
-Автоматически: `deploy/autoupdate.sh` в cron пользователя `deploy` раз в 10 минут проверяет `main` и при новых коммитах пересобирает приложение (лог `/home/deploy/autoupdate.log`). Вручную: `cd /opt/tr-rodionova && sudo -u deploy bash deploy/update.sh`. Альтернатива через GitHub Actions (push → ssh): секреты `DEPLOY_HOST`, `DEPLOY_USER=deploy`, `DEPLOY_SSH_KEY` и переменная `DEPLOY_ENABLED=true`.
+Автоматически: `deploy/autoupdate.sh` в cron пользователя `deploy` раз в 10 минут проверяет `main` и при новых коммитах пересобирает приложение (лог `/home/deploy/autoupdate.log`). Вручную: `cd /opt/tr-rodionova && sudo -u deploy bash deploy/update.sh`. GitHub Actions проверяет скрипты обновления и версию развёрнутого приложения.
 
 ## Подробная проверка здоровья (HEALTHCHECK_TOKEN)
 

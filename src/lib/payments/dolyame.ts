@@ -83,14 +83,6 @@ export async function dolyameEnabled() {
   return !!(await credentials());
 }
 
-/** Доступна ли оплата Долями для суммы (копейки): интеграция включена и сумма в допустимом диапазоне. */
-export async function dolyameAvailableFor(totalKopecks: number) {
-  const c = await credentials();
-  if (!c) return false;
-  const rub = totalKopecks / RUB;
-  return rub >= c.min && rub <= c.max;
-}
-
 export class DolyameError extends Error {
   constructor(message: string, public status: number, public body?: unknown) {
     super(message);

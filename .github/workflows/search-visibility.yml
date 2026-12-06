@@ -1,6 +1,5 @@
 # Видимость в поиске снаружи, только чтение: что видят роботы Яндекса и Google (ответ, запреты индексации),
 # подтверждение сайта в Вебмастере и Search Console, карта сайта, и сколько страниц находят поисковики по site:.
-# Для каждой статьи журнала — ищется ли она по точному заголовку.
 # Число просмотров здесь не видно: оно только в Яндекс Метрике (закрытая статистика счётчика).
 name: Search visibility
 on:
@@ -122,7 +121,7 @@ jobs:
               if s != 200 or "captcha" in low or "unusual traffic" in low or "/sorry/" in low or "enablejs" in low:
                   return None
               # Bing и DuckDuckGo отдают ссылки закодированными (uddg=https%3A%2F%2F…, u=a1aHR0…), а Bing ещё и пишет адрес
-              # хлебными крошками «tr-rodionova.ru › journal › …» — приводим всё к обычным адресам
+              # хлебными крошками «tr-rodionova.ru › catalog › …» — приводим всё к обычным адресам
               plain = urllib.parse.unquote(urllib.parse.unquote(html))
               for b in re.findall(r"[?&;]u=a1([A-Za-z0-9_-]+)", html):
                   try:
